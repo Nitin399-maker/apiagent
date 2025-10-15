@@ -486,6 +486,34 @@ Single entity responses return the object directly.
       },
     ],
   },
+  {
+    icon: "globe",
+    title: "Web Fetch",
+    description: "Fetch and analyze web page content via AI Pipe proxy.",
+    prompt: "Use AI Pipe proxy API to fetch web pages. Prefix all URLs with https://aipipe.org/proxy/ before sending. Important: When fetching content, limit response size by using these strategies:\n1. Use response.text() and take only first 250000 characters\n2. Extract only main content, skip headers/footers\n3. Focus on specific sections mentioned in the query\n4. Remove scripts, styles, and other non-content elements",
+    questions: [
+      "What's on the homepage of example.com?",
+      "Fetch the content from wikipedia.org about AI",
+      "Get the latest news from news.ycombinator.com",
+      "What are the trending topics on reddit.com/r/programming?",
+      "Show me the documentation from developer.mozilla.org about fetch API",
+    ],
+    params: [],
+  },
+  {
+    icon: "camera",
+    title: "Website Screenshot",
+    description: "Capture screenshots of any website using Thum.io API.",
+    prompt: "Use Thum.io API to capture website screenshots. IMPORTANT: You must return the screenshot URL in this EXACT markdown format:\n\n![Screenshot](https://image.thum.io/get/width/1200/TARGET_URL) eg. https://image.thum.io/get/width/1200/https://straive.com/\n\nExample code:\n```js\nexport async function run() {\n  const url = 'https://image.thum.io/get/width/1200/' + targetUrl;\n  return { markdown: `![Screenshot](${url})` };\n}\n```\nDo not describe or encode(not add or not remove character from the url) the URL or add any other text. Just return the object with markdown property.",
+    questions: [
+      "Take a screenshot of straive.com",
+      "Capture how amazon.com looks today",
+      "Show me what microsoft.com homepage looks like",
+      "Get a screenshot of github.com",
+      "Take a snapshot of developer.mozilla.org"
+    ],
+    params: [],
+  },
 ];
 
 // now() returns the current time to the nearest 10 minutes
